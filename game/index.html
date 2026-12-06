@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chainweave — weave a chain of words</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <header class="topbar">
+    <div class="brand">CHAIN<span>WEAVE</span></div>
+    <div class="meters">
+      <div class="meter"><label>SCORE</label><strong id="score">0</strong><span id="target">/ 150 to win</span></div>
+      <div class="meter"><label>TIME</label><strong id="timer">2:00</strong></div>
+      <div class="meter"><label>CHAIN</label><strong id="chainCount">0</strong></div>
+    </div>
+  </header>
+
+  <!-- The chain ribbon: every word woven so far, in order. The last letter of the
+       last word is the letter the next word MUST start with. -->
+  <section id="ribbon" aria-label="Your word chain">
+    <div id="ribbonWords" class="ribbon-words"><em class="ribbon-empty">No words woven yet — spell any word to start the chain.</em></div>
+    <div id="requiredBadge" class="required-badge hidden">NEXT WORD MUST START WITH <b id="requiredLetter">?</b></div>
+  </section>
+
+  <section id="boardWrap">
+    <div id="grid" role="grid" aria-label="Letter grid"></div>
+    <aside id="side">
+      <div id="currentWord" class="current-word" aria-live="polite"><span class="placeholder">Drag across letters to spell a word…</span></div>
+      <div id="feedback" class="feedback" role="status"></div>
+      <div class="actions">
+        <button id="submitBtn" type="button">Weave it ⏎</button>
+        <button id="clearBtn" type="button">Clear ⎋</button>
+        <button id="shuffleBtn" type="button">Shuffle grid</button>
+      </div>
+      <div class="legend">
+        <p><span class="gold-dot"></span> golden tile — doubles the word</p>
+        <p>Longer words + longer chains = bigger multipliers.</p>
+      </div>
+      <div id="foundList" class="found-list"></div>
+    </aside>
+  </section>
+
+  <!-- Title / how-to-play screen -->
+  <section id="titleScreen" class="overlay">
+    <div class="card">
+      <h1>CHAIN<span>WEAVE</span></h1>
+      <p class="tagline">A word game where every word must link to the last.</p>
+      <h2>How to play</h2>
+      <ol>
+        <li><b>Drag across touching letters</b> (up, down, sideways or diagonal) to spell a word of 3+ letters, then press <b>Weave it</b> or Enter.</li>
+        <li><b>The twist:</b> every word after the first <b>must start with the last letter</b> of the previous word. CAT → TAP → PEN → NEST… one unbroken chain.</li>
+        <li>Used letters are replaced by fresh ones falling in. <b>Golden tiles</b> double a word's points.</li>
+        <li>Score points for every letter (rare letters are worth more) times a <b>chain multiplier</b> that grows with each link. Reach <b>150 points in 2 minutes</b> to win the round.</li>
+      </ol>
+      <h2>Controls</h2>
+      <p>Mouse or touch: drag across tiles. Keyboard: type letters, Enter to weave, Esc to clear. Buttons work too.</p>
+      <button id="playBtn" type="button" class="big">▶ Start weaving</button>
+      <p class="fine">Chainweave is an original game. 3,300 common words. No network, no account, nothing to install.</p>
+    </div>
+  </section>
+
+  <!-- Results screen -->
+  <section id="resultsScreen" class="overlay hidden">
+    <div class="card">
+      <h1 id="resultsTitle">Time's up!</h1>
+      <p id="resultsLine" class="tagline"></p>
+      <dl class="stats">
+        <div><dt>Final score</dt><dd id="finalScore">0</dd></div>
+        <div><dt>Longest chain</dt><dd id="finalChain">0 words</dd></div>
+        <div><dt>Longest word</dt><dd id="finalLongest">—</dd></div>
+        <div><dt>Best word</dt><dd id="finalBest">—</dd></div>
+      </dl>
+      <div id="resultsWords" class="ribbon-words"></div>
+      <button id="againBtn" type="button" class="big">↻ Play again</button>
+      <p class="fine">Tip: plan ahead — a word ending in a common letter (E, S, T, R) keeps the chain alive.</p>
+    </div>
+  </section>
+</main>
+<p id="status" class="sr-only" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
