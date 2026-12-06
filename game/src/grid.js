@@ -175,8 +175,12 @@ export function ensureChainable(grid, required, usedWords = new Set(), rng = Mat
   if (required === null) return grid;
   const fresh = (o) => o.word[0] === required && !usedWords.has(o.word);
   if (findWordsOnGrid(grid).some(fresh)) return grid;
-  const candidates = WORDS.filter((w) => w[0] === required.toLowerCase() && w.length >= 3 && w.length <= 5 && !usedWords.has(w.toUpperCase()));
-  for (let i = 0; i < 10; i += 1) {
+  let candidates = WORDS.filter((w) => w[0] === required.toLowerCase() && w.length >= 3 && w.length <= 5 && !usedWords.has(w.toUpperCase()));
+  // Rare letters (Q, X, J, Z) may have no short word left: widen to the full list.
+  if (candidates.length === 0) {
+    candidates = WORDS.filter((w) => w[0] === required.toLowerCase() && w.length >= 3 && !usedWords.has(w.toUpperCase()));
+  }
+  for (let i = 0; i < 10 && candidates.length > 0; i += 1) {
     const word = candidates[Math.floor(rng() * candidates.length)].toUpperCase();
     if (plantWord(grid, word, rng)) return grid;
   }

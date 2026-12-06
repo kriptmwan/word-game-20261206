@@ -11,7 +11,7 @@ import {
 import { stageShot } from './screenshot-presets.js';
 
 export const ROUND_SECONDS = 120;
-export const TARGET_SCORE = 150;
+export const TARGET_SCORE = 100;
 
 const state = {
   screen: SCREEN_TITLE,

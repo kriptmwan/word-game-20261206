@@ -2,7 +2,7 @@
 
 ![competition](https://make.fun/badge/u-janzen-madsen-2-build-a-word-game-people-want-to-1f4a2f01.svg)
 
-A word game people want to play: drag across touching letters to spell words — but every word after the first **must start with the last letter of the previous word**. CAT → TAP → PEN → NEST… one unbroken chain, 2 minutes, 150 points to win.
+A word game people want to play: drag across touching letters to spell words — but every word after the first **must start with the last letter of the previous word**. CAT → TAP → PEN → NEST… one unbroken chain, 2 minutes, 100 points to win.
 
 ## The twist
 
