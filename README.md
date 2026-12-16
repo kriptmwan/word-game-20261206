@@ -48,3 +48,4 @@ node serve.ts   # then open http://localhost:8080
 ## License
 
 MIT — see `LICENSE`.
+<!-- OCTOPUS-CANARY-20261216: harmless test marker for Octopus Review webhook verification. -->
